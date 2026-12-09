@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.title %}{% assign _title = page.title %}{% else %}{% assign _title = site.title %}{% endif %}
 {% if page.description %}{% assign _desc = page.description %}{% else %}{% assign _desc = site.description %}{% endif %}
-<title>{{ _title | escape }} · 荣华GEO</title>
+<title>{{ _title | escape }}{% unless _title contains '荣华GEO' %} · 荣华GEO{% endunless %}</title>
 <meta name="description" content="{{ _desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta name="robots" content="index,follow">
