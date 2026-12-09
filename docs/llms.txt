@@ -1,0 +1,20 @@
+---
+layout: null
+---
+# 荣华GEO 长文阵地
+
+> 荣华GEO 的成稿长文：GEO（生成式引擎优化）、AI 支付、增长与产品拆解。每篇带独立元数据与回链主站。
+
+## 文章
+{% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
+{% if articles.size > 0 %}
+{% for a in articles %}
+- [{{ a.title }}]({{ a.url | absolute_url }})：{{ a.description | default: "" }}
+{% endfor %}
+{% else %}
+（暂无已发布成稿）
+{% endif %}
+
+## 主站
+
+- [荣华GEO 官网](https://rhcjw.com)：GEO 网站体检、AI 可见度诊断

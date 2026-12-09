@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="article-body">
+<h1>{{ page.title | escape }}</h1>
+<p class="meta">
+{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% endif %}
+{% if page.author %} · {{ page.author | escape }}{% else %} · 荣华GEO{% endif %}
+</p>
+{{ content }}
+<p class="backlink">本文来自 <a href="https://rhcjw.com/?utm_source=github_pages&amp;utm_medium=article&amp;utm_campaign=geo_articles&amp;utm_content={{ page.slug | default: page.url }}">荣华GEO</a> · 主站提供 GEO 网站体检与 AI 可见度诊断。</p>
+{% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
+{% if articles.size > 0 %}
+<h2>更多文章</h2>
+<ul class="article-list">
+{% for a in articles %}{% unless a.url == page.url %}
+<li><a href="{{ a.url | relative_url }}">{{ a.title }}</a><time>{{ a.date | date: "%Y-%m-%d" }}</time>{% if a.description %}<p>{{ a.description | escape }}</p>{% endif %}</li>
+{% endunless %}{% endfor %}
+</ul>
+{% endif %}
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.date | date_to_xmlschema }}",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "author": {"@type": "Organization", "name": "荣华GEO", "url": "https://rhcjw.com"},
+  "publisher": {"@type": "Organization", "name": "荣华GEO", "url": "https://rhcjw.com"}
+}
+</script>

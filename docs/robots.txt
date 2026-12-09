@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rhcjw.github.io/geo-articles/sitemap.xml

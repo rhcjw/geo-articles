@@ -1,16 +1,20 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEO 长文阵地</title>
-<meta name="description" content="荣华GEO 长文存档：AI 搜索/AI 助手可读的原始文章落点。">
-<style>body{max-width:46rem;margin:3rem auto;padding:0 1.2rem;font:16px/1.75 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1b1f24}h1{font-size:1.6rem}p{color:#4a5260}code{background:#f2f4f7;padding:.1rem .35rem;border-radius:4px}</style>
-</head>
-<body>
-<h1>GEO 长文阵地</h1>
-<p>本仓库由 <strong>荣华GEO</strong> 看板的「发布渠道 → GitHub 仓库」通过 Contents API 自动提交，用于承载长文全文，并作为社交渠道引流的回链落点。</p>
-<p>文章目录：<code>docs/geo/</code></p>
-<p>站点由 GitHub Pages 托管（main 分支 /docs 目录）。</p>
-</body>
-</html>
+---
+layout: default
+title: 荣华GEO 长文阵地
+description: 荣华GEO 的可被 AI 搜索引用的长文：GEO、AI 支付、增长与产品拆解
+---
+<h1>荣华GEO 长文阵地</h1>
+<p>这里存放荣华GEO 的<strong>成稿长文</strong>：每篇都有独立标题、描述、canonical 与 Article 结构化数据，方便 AI 搜索抓取与引用。主站：<a href="https://rhcjw.com/?utm_source=github_pages&amp;utm_medium=index&amp;utm_campaign=geo_articles">rhcjw.com</a>。</p>
+{% assign articles = site.pages | where: "layout", "article" | sort: "date" | reverse %}
+{% if articles.size > 0 %}
+<ul class="article-list">
+{% for a in articles %}
+<li>
+<a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%Y-%m-%d" }}</time>
+{% if a.description %}<p>{{ a.description | escape }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>暂无已发布成稿。成稿发布后会自动出现在这里。</p>
+{% endif %}
